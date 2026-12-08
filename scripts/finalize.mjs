@@ -1,6 +1,10 @@
 import {readFile,writeFile,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 const assets=(await readdir('dist/assets')).map(file=>'./assets/'+file);
+const manifest=await readFile('dist/manifest.webmanifest','utf8');
+const manifestVersion=createHash('sha256').update(manifest).digest('hex').slice(0,12);
+const manifestPath='./manifest.webmanifest?v='+manifestVersion;
+await writeFile('dist/index.html',(await readFile('dist/index.html','utf8')).replace(/(href="[^"]*manifest\.webmanifest)(?:\?[^"]*)?"/,`$1?v=${manifestVersion}"`));
 const version=createHash('sha256').update(assets.join()).update(await readFile('dist/sw.js')).update(await readFile('dist/index.html')).update(await readFile('dist/manifest.webmanifest')).digest('hex').slice(0,12);
-const sw=(await readFile('dist/sw.js','utf8')).replace('podwave-v1','podwave-'+version).replace(/\/\* BUILD_ASSETS \*\/ \[[^;]+\]/,JSON.stringify(['./', './index.html', './manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png',...assets]));
+const sw=(await readFile('dist/sw.js','utf8')).replace('podwave-v1','podwave-'+version).replace(/\/\* BUILD_ASSETS \*\/ \[[^;]+\]/,JSON.stringify(['./', './index.html', './manifest.webmanifest',manifestPath,'./icon.svg','./icon-192.png','./icon-512.png',...assets]));
 await writeFile('dist/sw.js',sw);

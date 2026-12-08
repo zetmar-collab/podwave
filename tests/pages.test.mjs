@@ -15,7 +15,9 @@ test('GitHub Pages: API errors remain readable across origins', async () => {
 test('GitHub Pages: manifest and offline shell stay inside each app scope', async () => {
   const manifest = JSON.parse(await readFile('public/manifest.webmanifest','utf8'));
   const scope = 'https://zetmar-collab.github.io/podwave/';
-  for (const key of ['id','scope','start_url']) assert.equal(new URL(manifest[key],scope).href,scope);
+  assert.equal(new URL(manifest.id,new URL(scope).origin).href,scope);
+  assert.notEqual(new URL(manifest.id,new URL(scope).origin).pathname,'/');
+  for (const key of ['scope','start_url']) assert.equal(new URL(manifest[key],scope).href,scope);
   for (const icon of manifest.icons) assert.ok(new URL(icon.src,scope).href.startsWith(scope));
   const events = {}, cached = [];
   let matched;
