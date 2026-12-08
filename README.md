@@ -33,3 +33,13 @@ Biblioteka nie synchronizuje się automatycznie. OPML przenosi subskrypcje, bez 
 ## Instalacja
 
 Otwórz opublikowany adres HTTPS. Chrome/Edge: ikona instalacji lub menu → zainstaluj aplikację. Android/Chrome: menu → Dodaj do ekranu głównego → Zainstaluj. iOS/Safari: Udostępnij → Do ekranu początkowego. Przycisk instalacji w aplikacji podaje instrukcje, jeśli przeglądarka nie udostępnia automatycznego okna.
+
+## GitHub Pages
+
+Adres: https://zetmar-collab.github.io/podwave/
+
+Workflow `.github/workflows/pages.yml` testuje, buduje i publikuje aplikację po zmianie gałęzi `main`. W ustawieniach Pages źródłem jest GitHub Actions. Interfejs, manifest i service worker działają zarówno w podkatalogu Pages, jak i w głównym katalogu Netlify.
+
+Na GitHub Pages żądania API trafiają do https://podwave-marek.netlify.app. Funkcje Netlify dopuszczają odczyt odpowiedzi z `https://zetmar-collab.github.io`, bez ciasteczek i kont. Netlify nadal musi działać, aby wyszukiwanie i odświeżanie były dostępne.
+
+Dane przeglądarki są osobne dla adresu GitHub Pages i Netlify. Przed przejściem wyeksportuj bibliotekę do OPML i zaimportuj ją pod nowym adresem. Historia odtwarzania nie jest przenoszona.
