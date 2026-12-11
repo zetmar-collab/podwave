@@ -2,6 +2,7 @@ import {parseFeed,safeURL} from '../server/core.mjs';
 import {remoteText} from './network.mjs';
 export default {async fetch(request,env,ctx){
  const url=new URL(request.url);
+ if(url.pathname.startsWith('/.netlify/functions/') || url.pathname.startsWith('/api/')) { if(url.pathname!='/api/health') { const remote=new URL('https://podwave-marek.netlify.app'); remote.pathname=url.pathname.replace('/api/','/.netlify/functions/'); remote.search=url.search; try{return await fetch(remote,{method:request.method,signal:AbortSignal.timeout(20000)});}catch{return Response.json({error:'Źródło danych jest chwilowo niedostępne.'},{status:502});} } }
  if(url.pathname==='/api/health')return Response.json({ok:true,hosting:'cloudflare'});
  const endpoint=url.pathname.replace(/^\/.netlify\/functions\//,'/api/');
  if(['/api/feed','/api/search'].includes(endpoint)){
